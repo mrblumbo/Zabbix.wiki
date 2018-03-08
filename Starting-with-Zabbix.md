@@ -42,6 +42,8 @@ Now we will start up the Zabbix server and agent processes.
 #`systemctl start zabbix-server zabbix-agent httpd`  
 #`systemctl enable zabbix-server zabbix-agent httpd`  
 
-This is the part where I ran into some problems. For some reason when you run this command it shows up that httpd.services failed to start and isn't found. 
+This is the part where I ran into some problems. For some reason when you run this command it shows up that httpd.services failed to start and isn't found. The fix for this is to restart a service.  
+#`service apache2 restart`  
 
+Then when you open up firefox on ubuntu and in the url http://localhost or ipaddress/zabbix you should be brought to a welcome screen.
 
