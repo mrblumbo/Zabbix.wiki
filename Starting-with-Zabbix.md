@@ -45,5 +45,15 @@ Now we will start up the Zabbix server and agent processes.
 This is the part where I ran into some problems. For some reason when you run this command it shows up that httpd.services failed to start and isn't found. The fix for this is to restart a service.  
 #`service apache2 restart`  
 
+Before you get into the frontend of the zabbix server you need to configure the zabbix.conf file. On the zabbix page it says that the zabbix.conf file is located in /etc/httpd/conf.d/zabbix.conf but there is no httpd installed on the server. So what I did was I went in to terminal and ran this.  
+#`cd /etc`  
+#`find . -name "zabbix.conf"`  
+
+My output for that was ./apache2/conf-enable/zabbix.conf and ./apache2/conf-available/zabbix.conf  
+You can configure one of them and I'm assuming that the other will change. I checked both with `nano` and it changed for both.
+In the config file you need to change  
+#`php_value date.timezone Europe/Riga`  
+to the correct timezone. I used this site to find mine https://secure.php.net/manual/en/timezones.php  
+
 Then when you open up firefox on ubuntu and in the url http://localhost or ipaddress/zabbix you should be brought to a welcome screen.
 
