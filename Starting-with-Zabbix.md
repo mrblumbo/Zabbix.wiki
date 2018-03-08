@@ -18,7 +18,16 @@ I usually run this as well
 
 #`apt upgrade -y`
 
+Installs Zabbix server, front end, and agent  
+#`apt install zabbix-server-mysql zabbix-frontend-php zabbix-agent`
 
+Now we will create and configure our initial mysql database   
+#`mysql -uroot -p`  
+#`'password' - password for ubuntu`  
+`mysql> create database zabbix character set utf8 collate utf8_bin;`  
+`mysql> grant all privileges on zabbix.* to zabbix@localhost identified by 'password(create your own for your db)';`  
+`mysql> quit;`      
 
-
+#`zcat /usr/share/doc/zabbix-server-mysql*/create.sql.gz | mysql -uzabbix -p zabbix`  
+It will prompted you to enter the password you created for your db  
 
