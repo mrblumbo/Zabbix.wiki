@@ -31,3 +31,17 @@ Now we will create and configure our initial mysql database
 #`zcat /usr/share/doc/zabbix-server-mysql*/create.sql.gz | mysql -uzabbix -p zabbix`  
 It will prompted you to enter the password you created for your db  
 
+Now we will configure you database for our Zabbix server. In the zabbix instructions its listed that you use `vi` to edit the config file but I used `nano` instead. You can use whatever text editor you want.  
+#`nano /etc/zabbix/zabbix_server.conf`  
+DBHost=localhost  
+DBName=zabbix  
+DBUser=zabbix  
+DBPassword=password
+
+Now we will start up the Zabbix server and agent processes.  
+#`systemctl start zabbix-server zabbix-agent httpd`  
+#`systemctl enable zabbix-server zabbix-agent httpd`  
+
+This is the part where I ran into some problems. For some reason when you run this command it shows up that httpd.services failed to start and isn't found. 
+
+
