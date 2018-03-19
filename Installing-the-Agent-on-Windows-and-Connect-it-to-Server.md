@@ -19,4 +19,26 @@ This is the command I used to install the zabbix service and file. If you want t
 
 C:\> C:\zabbix_agents_3.4.6.win\bin\win54\zabbix_agentd.exe -c C:\zabbix_agents_3.4.6.win\conf\zabbix_agentd.win.conf -i
 
-Once that is done you should get a message saying Zabbix agent successfully installed. If you go and check your zabbix server
+Once that is done you should get a message saying Zabbix agent successfully installed. If you go and check your zabbix server and check the Host you have made, under avaliability ZBX should be green if it is red that means it still isn't able to see the agent. That's where I ran into a problem it was red.
+
+Here is were I fixed it. We need to configure windows firewall. On your windows open up Windows Firewall with Advance Security. You can just press the windows button and type firewall and it should show up. We will configure the Inbound Rule first.
+
+* Right Click Inbound Rule
+ * Click New Rule
+  * Rule Type: Port
+  * Protocol and Ports: TCP 10050 (if you changed the port on the host you made on the zabbix server use that port instead)
+  * Action: Allow the connection
+  * Profile: Default (Change if needed)
+  * Name: Zabbix Agent
+
+Now to Configure the Outbound Rule.
+
+* Right Click Outbound Rule
+ * Click New Rule
+  * Rule Type: Port
+  * Protocol and Ports: UDP 10050 (if you changed the port on the host you made on the zabbix server use that port instead)
+  * Action: Allow the connection
+  * Profile: Default (Change if needed)
+  * Name: Zabbix Agent
+
+Now since we finished creating our firewall rules we need to start the zabbix service on windows. Click on the start menu and type services.msc and open up Services. Scroll all the way to to the bottom till you see Zabbix Agent. Click on Zabbix Agent and click on start. Once that start check on your zabbix server to see if ZBX turned green. If it is you can start making your screen and see your data. 
