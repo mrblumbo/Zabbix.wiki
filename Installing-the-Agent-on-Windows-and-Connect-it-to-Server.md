@@ -42,3 +42,5 @@ Now to Configure the Outbound Rule.
   * Name: Zabbix Agent
 
 Now since we finished creating our firewall rules we need to start the zabbix service on windows. Click on the start menu and type services.msc and open up Services. Scroll all the way to to the bottom till you see Zabbix Agent. Click on Zabbix Agent and click on start. Once that start check on your zabbix server to see if ZBX turned green. If it is you can start making your screen and see your data. 
+
+Have fun with your Zabbix server!
