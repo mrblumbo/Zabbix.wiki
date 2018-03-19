@@ -55,5 +55,5 @@ In the config file you need to change
 #`php_value date.timezone Europe/Riga`  
 to the correct timezone. I used this site to find mine https://secure.php.net/manual/en/timezones.php  
 
-Then when you open up firefox on ubuntu and in the url http://localhost or ipaddress/zabbix you should be brought to a welcome screen.
+Then when you open up firefox on ubuntu and in the url http://localhost/zabbix or ipaddress/zabbix you should be brought to a welcome screen.
 
